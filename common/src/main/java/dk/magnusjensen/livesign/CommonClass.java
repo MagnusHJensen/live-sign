@@ -19,7 +19,7 @@ public class CommonClass {
 
     public static void handleSignTextUpdate(ServerPlayer player, ServerboundSignUpdateTextPacket payload) {
         player.resetLastActionTime();
-        ServerLevel serverlevel = player.serverLevel();
+        ServerLevel serverlevel = player.level();
         BlockPos blockpos = payload.pos();
         if (serverlevel.hasChunkAt(blockpos)) {
             BlockEntity var6 = serverlevel.getBlockEntity(blockpos);

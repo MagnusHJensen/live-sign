@@ -26,7 +26,7 @@ neoForge {
             client()
         }
         data {
-            data()
+            clientData()
 
             // DataGen can be run by - "./gradlew :neoforge:runData" in Terminal.
             // Specify the modid for data generation, where to output the resulting resource, and where to look for existing resources.
@@ -52,7 +52,7 @@ modrinth {
     versionName = "${mod_name} (NeoForge) - v${version} - ${minecraft_version}"
     versionType = "release"
     uploadFile = jar
-    gameVersions = ["1.21.1"]
+    gameVersions = ["1.21.11"]
     loaders = ["neoforge"]
     changelog = rootProject.file("CHANGELOG.md").text
 }
@@ -67,7 +67,7 @@ curseforge {
 
         changelog = rootProject.file("CHANGELOG.md").text
         changelogType = "markdown"
-        gameVersionStrings = ["1.21.1", "NeoForge"]
+        gameVersionStrings = ["1.21.11", "NeoForge"]
         mainArtifact(jar) {
             it.displayName = "${mod_name} (NeoForge) - v${version} - ${minecraft_version}"
         }

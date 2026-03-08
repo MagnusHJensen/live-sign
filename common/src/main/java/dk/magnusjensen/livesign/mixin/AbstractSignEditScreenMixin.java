@@ -3,6 +3,7 @@ package dk.magnusjensen.livesign.mixin;
 import dk.magnusjensen.livesign.network.ServerboundSignUpdateTextPacket;
 import dk.magnusjensen.livesign.platform.Services;
 import net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -28,7 +29,7 @@ public abstract class AbstractSignEditScreenMixin {
     private String[] messages;
 
     @Inject(method = "keyPressed", at = @At(value = "RETURN"))
-    private void charTyped(int keyCode, int scanCode, int modifiers, CallbackInfoReturnable<Boolean> cir) {
+    private void keyPressed(KeyEvent p_446082_, CallbackInfoReturnable<Boolean> cir) {
         Thread.ofVirtual().start(() -> {
             try {
                 Thread.sleep(15);
