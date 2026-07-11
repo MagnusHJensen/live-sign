@@ -1,18 +1,15 @@
 plugins {
     id 'multiloader-loader'
-    id 'fabric-loom'
+    id 'net.fabricmc.fabric-loom'
 
     id "com.modrinth.minotaur" version "2.+"
     id "io.github.CDAGaming.cursegradle" version "1.6.1"
 }
 dependencies {
     minecraft "com.mojang:minecraft:${minecraft_version}"
-    mappings loom.layered {
-        officialMojangMappings()
-        parchment("org.parchmentmc.data:parchment-${parchment_minecraft}:${parchment_version}@zip")
-    }
-    modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
+
+    implementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
 }
 
 loom {
@@ -44,8 +41,8 @@ modrinth {
     projectId = "D6d1Y6Fk" // Required, must be a string, ID of Modrinth project
     versionName = "${mod_name} (Fabric) - v${version} - ${minecraft_version}"
     versionType = "release"
-    uploadFile = remapJar
-    gameVersions = ["1.21.11"]
+    uploadFile = jar
+    gameVersions = ["26.1", "26.1.1", "26.1.2"]
     loaders = ["fabric"]
     changelog = rootProject.file("CHANGELOG.md").text
 }
@@ -60,8 +57,8 @@ curseforge {
 
         changelog = rootProject.file("CHANGELOG.md").text
         changelogType = "markdown"
-        gameVersionStrings = ["1.21.11", "Fabric"]
-        mainArtifact(remapJar) {
+        gameVersionStrings = ["26.1", "26.1.1", "26.1.2", "Fabric"]
+        mainArtifact(jar) {
             it.displayName = "${mod_name} (Fabric) - v${version} - ${minecraft_version}"
         }
     }
